@@ -11,13 +11,13 @@
 ## Why
 Small businesses know they should post regularly, but writing fresh posts every week takes time they don't have, and the posts often end up generic.
 
-With Trellis, a business describes itself once: what it does, its services, who its customers are, and how it likes to sound. Trellis then writes posts specific to that business, so it keeps posting without starting from a blank page each time.
+With Trellis, a business fills in a short onboarding form once, describing what it does, its services, who its customers are, and how it likes to sound. Trellis then writes posts specific to that business, so it keeps posting without starting from a blank page each time.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  C[Customer fills in<br/>business profile] --> P[Trellis builds a<br/>content plan]
+  C[Customer completes<br/>onboarding form] --> P[Trellis builds a<br/>content plan]
   P --> G[AI writes posts<br/>for each platform]
   G --> R{Customer review<br/>TODO: confirm}
   R -->|Approved| S[Schedule]
@@ -30,7 +30,7 @@ flowchart LR
   PUB --> TT[TikTok]
 ```
 
-1. **Business profile.** The customer gives Trellis the details: business name, services, audience, location, tone of voice, current offers.
+1. **Onboarding form.** The customer fills in an onboarding form once, giving Trellis the details: business name, services, audience, location, tone of voice, current offers.
 2. **Plan.** Trellis decides what to post about, rotating through the services, offers, tips and seasonal topics.
 3. **Write.** The AI writes each post in the business's tone, fitted to each platform's length and style, with hashtags and a call to action.
 4. **Review.** TODO: confirm whether customers approve posts before they go out, or whether they post automatically.
@@ -77,7 +77,7 @@ Demo mode reads the fictional business in `sample-data/business-profile.json` an
 - TODO: AI model or provider
 - Publishing APIs: Meta Graph API (Facebook, Instagram), LinkedIn API, Google Business Profile API, TikTok Content Posting API
 - TODO: scheduler
-- TODO: how customers enter their info (form, dashboard, chat)
+- Customer input: onboarding form
 
 ## Limitations & roadmap
 - TODO
