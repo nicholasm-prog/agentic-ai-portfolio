@@ -4,7 +4,7 @@
 
 ![Demo](docs/demo.gif)
 
-**[Project page](https://yourname.dev/projects/trellis-autopilot) · [Video walkthrough](https://...)**
+**[Live site](https://portal.powermedia.ai) · [Project page](https://yourname.dev/projects/trellis-autopilot) · [Video walkthrough](https://...)**
 
 ---
 
@@ -87,7 +87,7 @@ The full list is in the portal's `.env.example`. The main settings:
 - **Customer input:** onboarding form, pre-filled by reading the business's website
 
 ## The Trellis portal
-The code for this project is in [nicholasm-prog/trellis-portal](https://github.com/nicholasm-prog/trellis-portal). The portal is the customer's workspace alongside the Trellis posts app (trellis.powermedia.ai). It includes:
+The portal is live at [portal.powermedia.ai](https://portal.powermedia.ai), and its code is in [nicholasm-prog/trellis-portal](https://github.com/nicholasm-prog/trellis-portal). The portal is the customer's workspace alongside the Trellis posts app (trellis.powermedia.ai). It includes:
 - **Onboarding assistant:** reads the business's website and drafts its profile for the owner to confirm.
 - **AI agents:** ready-made agents the owner can switch on, including a Social Post Planner, Review Responder, Lead Follow-up Drafter, Appointment Reminder Drafter, Weekly Business Brief and Website FAQ Writer. Each one's drafts go to the review queue.
 - **Content templates:** posts, emails, texts and offers written for the business. Facts it hasn't been given, like discount amounts, are left as `[placeholders]` rather than made up.
