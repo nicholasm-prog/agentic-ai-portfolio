@@ -29,8 +29,8 @@ For **each** project (ClaimPilot, Trellis Autopilot):
 - [x] Check it on a phone
 
 ## Phase 4 — Go live (≈1 hour)
-- [ ] Push `site/` to its own repo (`portfolio`)
-- [ ] Connect to Vercel → automatic deploys → `docs/06-deploy.md`
+- [x] Site lives in `site/` of this repo
+- [x] Connected to Vercel with automatic deploys: https://agentic-ai-portfolio-three.vercel.app
 - [ ] (Optional) Buy a domain and connect it
 - [ ] Put the site link in your GitHub bio, LinkedIn and resume
 

@@ -1,5 +1,7 @@
 # Agentic AI Portfolio
 
+**Live site:** https://agentic-ai-portfolio-three.vercel.app
+
 This folder is the home base for building a public project portfolio:
 
 - **One GitHub repository per project** (each is self-contained and public).
