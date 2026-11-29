@@ -19,9 +19,9 @@ With Trellis, a business fills in a short onboarding form once, describing what 
 flowchart LR
   C[Customer completes<br/>onboarding form] --> P[Trellis builds a<br/>content plan]
   P --> G[AI writes posts<br/>for each platform]
-  G --> R{Customer review<br/>TODO: confirm}
+  G --> R{Customer<br/>approves?}
   R -->|Approved| S[Schedule]
-  R -->|Edit| G
+  R -->|Changes needed| G
   S --> PUB[Publish on autopilot]
   PUB --> FB[Facebook]
   PUB --> IG[Instagram]
@@ -33,11 +33,12 @@ flowchart LR
 1. **Onboarding form.** The customer fills in an onboarding form once, giving Trellis the details: business name, services, audience, location, tone of voice, current offers.
 2. **Plan.** Trellis decides what to post about, rotating through the services, offers, tips and seasonal topics.
 3. **Write.** The AI writes each post in the business's tone, fitted to each platform's length and style, with hashtags and a call to action.
-4. **Review.** TODO: confirm whether customers approve posts before they go out, or whether they post automatically.
-5. **Schedule and publish.** Posts go out on schedule ("autopilot") to **Facebook, Instagram, LinkedIn, Google Business Profile and TikTok**.
+4. **Customer approval.** The customer reviews the drafted posts and approves them. Nothing is published without their approval.
+5. **Schedule and publish.** Approved posts go out on schedule ("autopilot") to **Facebook, Instagram, LinkedIn, Google Business Profile and TikTok**.
 
 ## Features
 - ✅ Turns one business profile into a steady stream of posts
+- ✅ Customer approves every post before it's published
 - ✅ Posts written in the business's own tone of voice
 - ✅ Publishes to 5 platforms: Facebook, Instagram, LinkedIn, Google Business Profile, TikTok
 - ✅ Adapts each post to the platform: length, hashtags, call to action, and a video caption for TikTok
