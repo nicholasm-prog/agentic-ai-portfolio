@@ -42,6 +42,6 @@ portfolio/
 | Project | Repo name (suggested) | Status |
 |---|---|---|
 | ClaimPilot | `claimpilot` | Draft (filled in) |
-| Trellis Autopilot Postings | `trellis-autopilot` | Draft |
+| Trellis Autopilot Postings | `trellis-autopilot` | Draft (filled in) |
 
 > To add a project: copy `projects/claimpilot/` to `projects/<new-name>/`, fill it in, and add a row above.

@@ -3,14 +3,14 @@
 Public repos are scanned by bots within minutes. A leaked API key can be abused and run up bills.
 
 ## Never commit
-- API keys and tokens (OpenAI/Anthropic, Trello, LinkedIn, X, Meta, GitHub, and so on)
+- API keys and tokens (OpenAI/Anthropic, LinkedIn, X, Meta, GitHub, and so on)
 - `.env` files, `credentials.json`, `token.json`, OAuth secrets
-- Real customer or personal data, private board contents, real email addresses
+- Real customer or personal data, customers' business details, real email addresses
 - Hard-coded passwords and database connection strings
 
 ## Do instead
 - Keep secrets in `.env` (listed in `.gitignore`) and commit `.env.example` with fake values only.
-- Read them in code with `process.env.TRELLO_API_KEY`.
+- Read them in code with `process.env.AI_API_KEY`.
 - For CI or deploys, use **GitHub → Settings → Secrets and variables → Actions** or **Vercel → Environment Variables**.
 
 ## Scan before your first public push

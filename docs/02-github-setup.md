@@ -28,12 +28,12 @@ cd path/to/your/project
 git init && git add . && git commit -m "Initial commit"
 ```
 ```bash
-gh repo create trellis-autopilot --public --source=. --push --description "Automated posting from Trello boards"
+gh repo create trellis-autopilot --public --source=. --push --description "AI social media posts from customer business info"
 ```
 
 ## Polish each repo (right side of the repo page → ⚙ next to "About")
 - Description and website link (the project's page on your portfolio)
-- **Topics**: 4–8 tags such as `automation`, `ai`, `trello-api`, `nodejs`, `typescript`
+- **Topics**: 4–8 tags such as `automation`, `ai`, `social-media`, `nodejs`, `typescript`
 - Untick Packages and Environments if you don't use them
 
 ## Pin your best repos
@@ -44,5 +44,5 @@ Profile → **Customize your pins** → choose up to 6.
 |---|---|---|
 | Repo | `kebab-case` | `trellis-autopilot` |
 | Branch | `main` | |
-| Commit messages | imperative, short | `Add demo mode with sample board` |
+| Commit messages | imperative, short | `Add demo mode with sample business profile` |
 | Releases | semver tags | `v1.0.0` |

@@ -1,0 +1,16 @@
+{
+  "_note": "Fictional business for DEMO_MODE. Not a real company.",
+  "business_name": "Maple & Fern Garden Care",
+  "location": "Riverside (fictional town)",
+  "about": "Family-run garden maintenance and landscaping for homes and small businesses.",
+  "services": [
+    { "name": "Lawn care", "details": "Mowing, edging, feeding, seasonal treatments" },
+    { "name": "Hedge trimming", "details": "Shaping and height reduction, waste removed" },
+    { "name": "Garden makeovers", "details": "Planting plans, borders, patios" }
+  ],
+  "audience": "Busy homeowners who want a tidy garden without the weekend work",
+  "tone": "Friendly, practical, a little playful. No jargon.",
+  "current_offer": "10% off a first lawn-care visit this month",
+  "platforms": ["facebook", "instagram", "linkedin"],
+  "posts_per_week": 3
+}

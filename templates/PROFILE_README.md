@@ -11,7 +11,7 @@ I build **AI assistants and automation tools** that save people time.
 | Project | What it does | Tech |
 |---|---|---|
 | [ClaimPilot](https://github.com/nicholasm-prog/claimpilot) | AI agent that works a travel-insurance claims queue, with handlers signing off large payments | AI agent, Node.js |
-| [Trellis Autopilot](https://github.com/nicholasm-prog/trellis-autopilot) | Automated posting driven from a board | Trello API, Node.js, scheduler |
+| [Trellis Autopilot](https://github.com/nicholasm-prog/trellis-autopilot) | AI that writes social media posts from what a business tells it about itself and its services | AI API, Node.js, scheduler |
 
 ## Tools I use
 `TypeScript` · `Node.js` · `Astro` · `Tailwind` · `GitHub Actions` · `Vercel` · `AI APIs`

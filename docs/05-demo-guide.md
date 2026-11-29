@@ -8,7 +8,7 @@ Visitors spend about 30 seconds on a project. The demo has to land in that time.
 3. **Interactive / demo mode** (optional, high impact). Visitors try it on mock data.
 
 ## Demo mode (important for automation and AI projects)
-Your projects use API keys and real accounts (an AI API, Trello, social platforms). The public can't use those, so add a switch:
+Your projects use API keys and real accounts (an AI API, social platforms, customer accounts). The public can't use those, so add a switch:
 
 ```bash
 DEMO_MODE=true npm start

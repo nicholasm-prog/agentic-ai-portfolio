@@ -16,7 +16,7 @@ For **each** project (ClaimPilot, Trellis Autopilot):
 - [ ] Record a demo GIF + a 60–90 second video
 - [ ] Add a Mermaid "how it works" diagram
 - [ ] Add a `LICENSE` (MIT is the common choice)
-- [ ] Add repo topics (e.g. `ai`, `automation`, `trello`, `nodejs`)
+- [ ] Add repo topics (e.g. `ai`, `automation`, `social-media`, `nodejs`)
 - [ ] Add a GitHub Actions workflow (lint/test) and its badge
 - [ ] Pin the repo on your profile
 
