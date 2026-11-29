@@ -1,0 +1,42 @@
+---
+title: "ClaimPilot"
+summary: "An AI agent that works a travel-insurance claims queue like a claims handler: it approves, declines or refers each claim and cites the policy or handbook section behind every decision."
+repo: "https://github.com/nicholasm-prog/claimpilot"
+cover: "/media/claimpilot/cover.png"
+stack: ["AI agent", "TODO"]
+order: 1
+featured: true
+---
+
+<video src="/media/claimpilot/walkthrough.mp4" controls muted playsinline poster="/media/claimpilot/cover.png"></video>
+
+## The problem
+Travel-insurance claims arrive in high volume, and most are routine. Handlers spend much of their day looking up the same policy clauses and handbook rules, which slows claims down for customers and makes decisions harder to keep consistent.
+
+## The solution
+ClaimPilot is the claims platform for ClaimPilot Travel Insurance. Its AI agent, the **ClaimPilot Agent**, works the claims queue the way a claims handler does. It reads each claim, checks it against the policy terms and the claims handbook, and **approves, declines or refers** it, naming the section the decision rests on. Handlers watch every step and sign off on the large payments.
+
+## How it works
+![How ClaimPilot works](/media/claimpilot/flow.svg)
+
+1. **Pick up a claim** from the queue.
+2. **Read it:** claim type, dates, amounts and supporting documents.
+3. **Check the rules:** the matching clauses in the policy terms and the claims handbook.
+4. **Decide:** approve, decline or refer, citing the exact section.
+5. **Human oversight:** handlers see every step, and large payments wait for their sign-off.
+6. **Record:** everything goes into the audit trail.
+
+## Key decisions
+- **Citations are required.** A decision with no cited section isn't allowed; the agent refers the claim instead. This keeps every outcome checkable.
+- **Refer is a first-class outcome.** The agent is built to hand off unclear or unusual claims rather than force a yes or no.
+- **People own the money.** Payments above a set threshold always need a handler's sign-off.
+- **Transparent steps.** Handlers see what the agent read and checked, not just its verdict.
+- TODO: technical choices (model, how policy and handbook text are retrieved, how failures are handled)
+
+## Results
+- TODO (e.g. share of claims decided on the first pass, time per claim, how often handlers agree with the agent)
+
+## What I'd do next
+- TODO
+
+[View the code on GitHub →](https://github.com/nicholasm-prog/claimpilot)

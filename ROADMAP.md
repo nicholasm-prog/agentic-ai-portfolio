@@ -6,7 +6,7 @@
 - [ ] Turn on 2-factor authentication
 
 ## Phase 2 — Project repos (≈2–4 hours per project)
-For **each** project (Copilot, Trellis Autopilot):
+For **each** project (ClaimPilot, Trellis Autopilot):
 - [ ] Create a public repo with a clear name and one-line description
 - [ ] Copy `templates/gitignore` → `.gitignore` and `templates/env.example` → `.env.example`
 - [ ] **Scan for secrets before the first push** → `docs/07-security.md`

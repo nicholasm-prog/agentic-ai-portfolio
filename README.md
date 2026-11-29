@@ -26,7 +26,7 @@ portfolio/
 │   ├── env.example            ← copy as .env.example in each repo
 │   └── gitignore              ← copy as .gitignore in each repo
 ├── projects/
-│   ├── copilot/               ← drafts for the Copilot project
+│   ├── claimpilot/            ← drafts for the ClaimPilot project
 │   └── trellis-autopilot/     ← drafts for the Trellis Autopilot Postings project
 └── site/                      ← the portfolio website code goes here
 ```
@@ -41,7 +41,7 @@ portfolio/
 
 | Project | Repo name (suggested) | Status |
 |---|---|---|
-| Copilot | `copilot` | Draft |
+| ClaimPilot | `claimpilot` | Draft (filled in) |
 | Trellis Autopilot Postings | `trellis-autopilot` | Draft |
 
-> To add a project: copy `projects/copilot/` to `projects/<new-name>/`, fill it in, and add a row above.
+> To add a project: copy `projects/claimpilot/` to `projects/<new-name>/`, fill it in, and add a row above.

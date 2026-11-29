@@ -51,7 +51,7 @@ const projects = defineCollection({
     summary: z.string(),
     repo: z.string().url(),
     demo: z.string().url().optional(),
-    cover: z.string(),            // e.g. /media/copilot/cover.png
+    cover: z.string(),            // e.g. /media/claimpilot/cover.png
     stack: z.array(z.string()),
     order: z.number().default(99),
     featured: z.boolean().default(false),
