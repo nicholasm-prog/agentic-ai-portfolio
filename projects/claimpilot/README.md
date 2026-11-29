@@ -4,7 +4,7 @@
 
 ![Demo](docs/demo.gif)
 
-**[Project page](https://agentic-ai-portfolio-three.vercel.app/projects/claimpilot/) · [Video walkthrough](https://...)**
+**[Live demo](https://claimpilot.fly.dev) · [Project page](https://agentic-ai-portfolio-three.vercel.app/projects/claimpilot/) · [Video walkthrough](https://...)**
 
 ---
 
@@ -73,6 +73,9 @@ OPENROUTER_API_KEY=your-key
 ```
 
 Then run `npm run dev` and open http://localhost:5173. `npm run check` runs every test.
+
+## Live demo
+Running on Fly.io at https://claimpilot.fly.dev, on the free OpenRouter model and the fictional demo data. See "Deploying to Fly.io" in the repo's `docs/STATUS.md`.
 
 ## Configuration
 | Variable | Required | Description |
