@@ -1,0 +1,26 @@
+{
+  "_note": "Fake sample board used by DEMO_MODE. Contains no real data.",
+  "board": "Content Calendar (Demo)",
+  "lists": [
+    {
+      "name": "Ready to post",
+      "cards": [
+        {
+          "id": "demo-1",
+          "title": "3 ways automation saves small teams time",
+          "description": "Most teams lose hours a week to copy-paste posting. Here's how a board plus a scheduler fixes that.",
+          "labels": ["linkedin"],
+          "due": "2026-12-01T09:00:00Z"
+        },
+        {
+          "id": "demo-2",
+          "title": "Behind the build: Trellis Autopilot",
+          "description": "A quick look at how cards turn into scheduled posts.",
+          "labels": ["linkedin", "x"],
+          "due": "2026-12-03T15:00:00Z"
+        }
+      ]
+    },
+    { "name": "Posted", "cards": [] }
+  ]
+}

@@ -1,0 +1,21 @@
+# Hi, I'm <Your Name> 👋
+
+I build **AI assistants and automation tools** that save people time.
+
+- 🌐 Portfolio: https://yourname.dev
+- 💼 LinkedIn: https://linkedin.com/in/...
+- 📫 Contact: via the portfolio site
+
+## Featured projects
+
+| Project | What it does | Tech |
+|---|---|---|
+| [Copilot](https://github.com/nicholasm-prog/copilot) | One-line description | AI API, Node.js |
+| [Trellis Autopilot](https://github.com/nicholasm-prog/trellis-autopilot) | Automated posting driven from a board | Trello API, Node.js, scheduler |
+
+## Tools I use
+`TypeScript` · `Node.js` · `Astro` · `Tailwind` · `GitHub Actions` · `Vercel` · `AI APIs`
+
+<!-- Optional: GitHub stats card
+![Stats](https://github-readme-stats.vercel.app/api?username=nicholasm-prog&show_icons=true)
+-->
