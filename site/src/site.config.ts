@@ -17,10 +17,10 @@ export const PRINCIPLES = [
   },
   {
     title: 'People approve',
-    body: 'Handlers sign off on large claim payments. Trellis customers approve every post before it goes out.',
+    body: 'ClaimPilot payments over $1,000 wait for a handler. Trellis customers approve every post before it goes out.',
   },
   {
     title: 'Never invent facts',
-    body: "If ClaimPilot can't cite a rule, it refers the claim. If Trellis doesn't know a detail, it leaves a placeholder.",
+    body: "ClaimPilot can only cite a section it actually read, and the backend checks. If Trellis doesn't know a detail, it leaves a placeholder.",
   },
 ];

@@ -1,56 +1,57 @@
 ---
 title: "ClaimPilot"
-summary: "An AI agent that works a travel-insurance claims queue like a claims handler: it approves, declines or refers each claim and cites the policy or handbook section behind every decision."
-# repo: "https://github.com/nicholasm-prog/claimpilot"   # uncomment once the repo exists
+summary: "A claims platform for a travel insurer, with an AI agent that works the claims queue like a claims handler: it approves, declines or refers each claim, citing the policy or handbook section it read, and handlers sign off on large payments."
+# repo: "https://github.com/nicholasm-prog/claimpilot"   # uncomment once the repo is public
 # demo: "https://..."                                    # add the public ClaimPilot domain here
-stack: ["AI agent", "Human-in-the-loop", "TODO"]
+stack: ["Python", "FastAPI", "LangChain", "OpenRouter", "React", "TypeScript", "SQLite", "Playwright"]
 flow: |
   flowchart TD
-    Q[Claims queue] --> R[Agent reads the claim<br/>and its documents]
-    R --> P[Checks the policy terms]
-    R --> H[Checks the claims handbook]
-    P --> D{Decision}
-    H --> D
-    D -->|Approve| A[Approve + cite section]
-    D -->|Decline| X[Decline + cite section]
-    D -->|Refer| F[Refer to a handler + reason]
-    A --> L{Large payment?}
-    L -->|Yes| S[Handler sign-off]
-    L -->|No| PAY[Settle claim]
-    S --> PAY
-    X --> LOG[Audit trail]
-    F --> LOG
-    PAY --> LOG
+    H[Handler clicks<br/>Work the queue] --> Q[Queue agent plans<br/>a to-do list]
+    Q --> C[Fresh claim agent<br/>for each claim]
+    C --> R[Reads the claim, policy<br/>and earlier claims]
+    R --> S[Reads the sections of the policy<br/>terms and handbook it needs]
+    S --> D[Records a decision citing<br/>a section it read]
+    D --> V{Backend checks<br/>the decision}
+    V -->|Refused: fix it| S
+    V -->|Accepted| A{Outcome}
+    A -->|Approve, up to $1,000| P[Pays the claim]
+    A -->|Approve, over $1,000| SO[Waits for a<br/>handler's sign-off]
+    A -->|Decline or refer| F[Done]
+    P --> SUM[Summary for<br/>the handlers]
+    SO --> SUM
+    F --> SUM
 order: 1
 featured: true
 ---
 
-
 ## The problem
-Travel-insurance claims arrive in high volume, and most are routine. Handlers spend much of their day looking up the same policy clauses and handbook rules, which slows claims down for customers and makes decisions harder to keep consistent.
+Claims handlers work a queue by hand. For each claim they read the customer's account and documents, check them against the policy, the policy terms and the claims handbook, then approve, decline or refer it. Most of that follows written rules, so much of it can be done straight through, as long as every decision can be checked and people keep control of the money.
 
 ## The solution
-ClaimPilot is the claims platform for ClaimPilot Travel Insurance. Its AI agent, the **ClaimPilot Agent**, works the claims queue the way a claims handler does. It reads each claim, checks it against the policy terms and the claims handbook, and **approves, declines or refers** it, naming the section the decision rests on. Handlers watch every step and sign off on the large payments.
+ClaimPilot is a claims platform for ClaimPilot Travel Insurance, a fictional insurer. Its AI agent, the **ClaimPilot Agent**, works the claims queue the way a claims handler does. It reads each claim, looks up the policy terms and the claims handbook section by section, and **approves, declines or refers** it, citing the section the decision rests on. Handlers watch every step on a live dashboard and sign off on payments over $1,000.
 
 ## How it works
 <Mermaid code={frontmatter.flow} />
 
-1. **Pick up a claim** from the queue.
-2. **Read it:** claim type, dates, amounts and supporting documents.
-3. **Check the rules:** the matching clauses in the policy terms and the claims handbook.
-4. **Decide:** approve, decline or refer, citing the exact section.
-5. **Human oversight:** handlers see every step, and large payments wait for their sign-off.
-6. **Record:** everything goes into the audit trail.
+1. **Work the queue:** a handler picks how many claims to work. The **queue agent** plans a to-do list the team can watch.
+2. **One claim at a time:** each claim goes to a **fresh claim agent**, so nothing carries over between claims.
+3. **Read the rules:** the claim agent reads the claim, the policy and earlier claims, then the sections of the policy terms and handbook it needs.
+4. **Decide, with a citation:** approve, decline or refer, citing one section it actually read, with two or three sentences of reasons.
+5. **The backend checks:** a decision citing a section that doesn't exist, or one the agent never read, is refused. The agent reads the section or rewrites its reasons and tries again.
+6. **People own the money:** payments over $1,000 wait for a handler's sign-off, and no claim is paid twice.
 
 ## Key decisions
-- **Citations are required.** A decision with no cited section isn't allowed; the agent refers the claim instead. This keeps every outcome checkable.
-- **Refer is a first-class outcome.** The agent is built to hand off unclear or unusual claims rather than force a yes or no.
-- **People own the money.** Payments above a set threshold always need a handler's sign-off.
-- **Transparent steps.** Handlers see what the agent read and checked, not just its verdict.
-- TODO: technical choices (model, how policy and handbook text are retrieved, how failures are handled)
+- **Rules live in the backend, not the prompt.** The AI can't pay twice, pay the wrong amount or skip sign-off, because the backend won't accept it. The agent's instructions only describe the job.
+- **A citation has to be earned.** The backend only accepts a decision citing a section the agent read on that claim, so every decision can be traced to the text it rests on.
+- **Refusals teach the agent.** When the backend refuses a decision, the reason goes back to the agent as the tool's result ("Read terms section 3 before you cite it."), and it corrects itself in the same run.
+- **A fresh agent per claim.** The queue agent plans and tracks; each claim gets a clean claim agent, which keeps runs focused and failures contained.
+- **Two strikes, then a person.** A claim the agent fails on twice is left for a handler instead of being retried forever.
+- **Short tool replies.** In the pilot, a tool that returned the whole claim made the model lose track and forget to pay. Replying in one line with the next step fixed it.
+- **Tested without a model.** Tests use a stub model and act as the agent through the API, so they're fast, free and repeatable.
 
 ## Results
-- TODO (e.g. share of claims decided on the first pass, time per claim, how often handlers agree with the agent)
+In the pilot run, the agent worked all **12 claims** in the queue: **8 approved and 4 declined**, with **8 going straight through**. Every rule held: every decision cited a section the agent had read, no claim was paid twice, and no payment over $1,000 went out without sign-off. The run surfaced two bugs, both fixed and covered by tests.
 
 ## What I'd do next
-- TODO
+- **Score decisions against reference answers.** The pilot proves the rules hold, not that every decision was right. Two claims arguably should have been referred to a person, and the agent referred none.
+- Sign-in for handlers, real payments, and letters to customers.

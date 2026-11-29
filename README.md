@@ -43,7 +43,7 @@ portfolio/
 
 | Project | Repo name (suggested) | Status |
 |---|---|---|
-| ClaimPilot | `claimpilot` | Draft (filled in) |
+| ClaimPilot | [`claimpilot`](https://github.com/nicholasm-prog/claimpilot) (private) | Filled in from the code and pilot run |
 | Trellis Autopilot Postings | `trellis-autopilot` | Draft (filled in) |
 
 > To add a project: copy `projects/claimpilot/` to `projects/<new-name>/`, fill it in, and add a row above.
