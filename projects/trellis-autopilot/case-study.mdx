@@ -1,9 +1,9 @@
 ---
 title: "Trellis Autopilot Postings"
 summary: "Trellis creates social media posts from the information customers give it about their business and services."
-repo: "https://github.com/nicholasm-prog/trellis-autopilot"
+repo: "https://github.com/nicholasm-prog/trellis-portal"
 cover: "/media/trellis-autopilot/cover.png"
-stack: ["AI API", "Meta Graph API", "LinkedIn API", "Google Business Profile API", "TikTok API"]
+stack: ["Next.js", "TypeScript", "Vercel AI Gateway", "Claude", "Neon Postgres", "Tailwind CSS", "Stripe"]
 order: 2
 featured: true
 ---
@@ -19,17 +19,21 @@ Trellis creates social media posts using the information customers provide about
 ## How it works
 ![How Trellis works](/media/trellis-autopilot/flow.svg)
 
-1. **Onboarding form:** the customer enters their business name, services, audience, location, tone, offers.
+1. **Onboarding form:** Trellis reads the business's website and pre-fills the profile (services, audience, location, offers). The customer confirms it and picks a tone of voice.
 2. **Plan:** pick topics, rotating through services, offers, tips and seasonal moments.
 3. **Write:** AI drafts posts in the business's voice, fitted to each platform.
-4. **Approve:** the customer reviews and approves the posts. Nothing goes out without their approval.
+4. **Approve:** drafts land in the customer's review queue to be approved. Nothing goes out without their approval.
 5. **Publish:** approved posts are scheduled and posted on autopilot to Facebook, Instagram, LinkedIn, Google Business Profile and TikTok.
 
 ## Key decisions
 - **Profile first.** Every post is grounded in what the customer said about their business, so the posts stay specific and accurate.
 - **One profile, five platforms.** The same information is reshaped for Facebook, Instagram, LinkedIn, Google Business Profile and TikTok. Each has its own length limits, style and audience: a Google Business update is short and local, while TikTok needs a video-first caption.
 - **The customer has the final say.** Trellis drafts and schedules, but every post is approved by the business before it's published, so nothing goes out under their name that they haven't seen.
-- TODO: technical choices (model, prompt structure, scheduling, how repeats are avoided)
+- **Read the website first.** Onboarding reads the business's own site to draft the profile, so the customer confirms details rather than typing everything in.
+- **Never invent facts.** Anything the business hasn't said, like a discount amount or a date, is left as a `[placeholder]` for the owner to fill in.
+- **Swappable AI models.** Calls go through Vercel AI Gateway, so the app can use Claude, GPT or Gemini and switch without rewriting code. Background agents use a faster, cheaper model.
+- **Scheduled agents.** Vercel Cron runs the agents that are due each day, and their drafts wait in the review queue.
+- **Safe account linking.** Connecting to the Trellis posts app uses OAuth 2.0 with PKCE, and the owner has to approve it. Tokens are stored only as hashes.
 
 ## Results
 - TODO (e.g. posts generated per customer per month, time saved, engagement)
@@ -37,4 +41,4 @@ Trellis creates social media posts using the information customers provide about
 ## What I'd do next
 - TODO
 
-[View the code on GitHub →](https://github.com/nicholasm-prog/trellis-autopilot)
+[View the code on GitHub →](https://github.com/nicholasm-prog/trellis-portal)
