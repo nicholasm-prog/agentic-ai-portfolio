@@ -19,3 +19,14 @@ Book your hedge trim via the link in bio.
 
 **LinkedIn · Garden makeovers · Business customers**
 First impressions start at the front door. We help small businesses in Riverside keep their outdoor spaces welcoming all year round, from seasonal planting to tidy borders and patios. Get in touch for a free garden walk-round.
+
+---
+
+**Google Business Profile · Offer update**
+New customers: 10% off your first lawn-care visit this month. Mowing, edging and feeding by a local family-run team in Riverside. Tap "Book" to arrange a visit.
+
+---
+
+**TikTok · Hedge trimming · Video caption**
+Watch this overgrown hedge get its glow-up ✂️🌿 #satisfying #hedgetrimming #gardentok
+*(Video idea: 15-second time-lapse of the before/after trim)*

@@ -23,18 +23,24 @@ flowchart LR
   R -->|Approved| S[Schedule]
   R -->|Edit| G
   S --> PUB[Publish on autopilot]
+  PUB --> FB[Facebook]
+  PUB --> IG[Instagram]
+  PUB --> LI[LinkedIn]
+  PUB --> GB[Google Business Profile]
+  PUB --> TT[TikTok]
 ```
 
 1. **Business profile.** The customer gives Trellis the details: business name, services, audience, location, tone of voice, current offers.
 2. **Plan.** Trellis decides what to post about, rotating through the services, offers, tips and seasonal topics.
 3. **Write.** The AI writes each post in the business's tone, fitted to each platform's length and style, with hashtags and a call to action.
 4. **Review.** TODO: confirm whether customers approve posts before they go out, or whether they post automatically.
-5. **Schedule and publish.** Approved posts go out on schedule ("autopilot"). TODO: which platforms.
+5. **Schedule and publish.** Posts go out on schedule ("autopilot") to **Facebook, Instagram, LinkedIn, Google Business Profile and TikTok**.
 
 ## Features
 - ✅ Turns one business profile into a steady stream of posts
 - ✅ Posts written in the business's own tone of voice
-- ✅ Adapts each post to the platform
+- ✅ Publishes to 5 platforms: Facebook, Instagram, LinkedIn, Google Business Profile, TikTok
+- ✅ Adapts each post to the platform: length, hashtags, call to action, and a video caption for TikTok
 - ✅ Rotates topics so posts don't repeat
 - ✅ Demo mode with a fictional business
 - 🚧 TODO: next feature (e.g. images, performance tracking)
@@ -61,12 +67,16 @@ Demo mode reads the fictional business in `sample-data/business-profile.json` an
 |---|---|---|
 | `DEMO_MODE` | no | `true` uses the sample business and never publishes |
 | `AI_API_KEY` | yes (live) | Key from your AI provider |
-| `LINKEDIN_ACCESS_TOKEN` etc. | per platform | TODO: list the platforms Trellis posts to |
+| `META_ACCESS_TOKEN` | for FB / IG | Meta Graph API token (Facebook Page + Instagram business account) |
+| `LINKEDIN_ACCESS_TOKEN` | for LinkedIn | LinkedIn API token |
+| `GOOGLE_BUSINESS_CREDENTIALS` | for Google Business | Google Business Profile API OAuth credentials |
+| `TIKTOK_ACCESS_TOKEN` | for TikTok | TikTok Content Posting API token |
 
 ## Tech stack
 - TODO: language and framework
 - TODO: AI model or provider
-- TODO: scheduler and publishing APIs
+- Publishing APIs: Meta Graph API (Facebook, Instagram), LinkedIn API, Google Business Profile API, TikTok Content Posting API
+- TODO: scheduler
 - TODO: how customers enter their info (form, dashboard, chat)
 
 ## Limitations & roadmap

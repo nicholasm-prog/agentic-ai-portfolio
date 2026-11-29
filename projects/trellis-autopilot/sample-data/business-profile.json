@@ -11,6 +11,6 @@
   "audience": "Busy homeowners who want a tidy garden without the weekend work",
   "tone": "Friendly, practical, a little playful. No jargon.",
   "current_offer": "10% off a first lawn-care visit this month",
-  "platforms": ["facebook", "instagram", "linkedin"],
+  "platforms": ["facebook", "instagram", "linkedin", "google_business", "tiktok"],
   "posts_per_week": 3
 }
