@@ -3,13 +3,24 @@ title: "Trellis Autopilot Postings"
 summary: "Trellis creates social media posts from the information customers give it about their business and services."
 repo: "https://github.com/nicholasm-prog/trellis-portal"
 demo: "https://portal.powermedia.ai"
-cover: "/media/trellis-autopilot/cover.png"
 stack: ["Next.js", "TypeScript", "Vercel AI Gateway", "Claude", "Neon Postgres", "Tailwind CSS", "Stripe"]
+flow: |
+  flowchart TD
+    C[Customer completes<br/>onboarding form] --> P[Trellis builds a<br/>content plan]
+    P --> G[AI writes posts<br/>for each platform]
+    G --> R{Customer<br/>approves?}
+    R -->|Approved| S[Schedule]
+    R -->|Changes needed| G
+    S --> PUB[Publish on autopilot]
+    PUB --> FB[Facebook]
+    PUB --> IG[Instagram]
+    PUB --> LI[LinkedIn]
+    PUB --> GB[Google Business Profile]
+    PUB --> TT[TikTok]
 order: 2
 featured: true
 ---
 
-<video src="/media/trellis-autopilot/walkthrough.mp4" controls muted playsinline poster="/media/trellis-autopilot/cover.png"></video>
 
 ## The problem
 Small businesses need to post regularly to stay visible, but writing posts takes time, and generic content doesn't stand out.
@@ -18,7 +29,7 @@ Small businesses need to post regularly to stay visible, but writing posts takes
 Trellis creates social media posts using the information customers provide about their business and services. The customer fills in an onboarding form once, and Trellis keeps producing posts that sound like them and talk about what they actually offer.
 
 ## How it works
-![How Trellis works](/media/trellis-autopilot/flow.svg)
+<Mermaid code={frontmatter.flow} />
 
 1. **Onboarding form:** Trellis reads the business's website and pre-fills the profile (services, audience, location, offers). The customer confirms it and picks a tone of voice.
 2. **Plan:** pick topics, rotating through services, offers, tips and seasonal moments.
@@ -41,5 +52,3 @@ Trellis creates social media posts using the information customers provide about
 
 ## What I'd do next
 - TODO
-
-[Try the live site →](https://portal.powermedia.ai) · [View the code on GitHub →](https://github.com/nicholasm-prog/trellis-portal)

@@ -1,0 +1,22 @@
+---
+import Cover from './Cover.astro';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; index: number }
+const { project, index } = Astro.props;
+const { title, summary, stack, demo } = project.data;
+const tags = stack.filter((s) => !/^TODO/.test(s));
+---
+<a href={`/projects/${project.id}/`} class="group flex flex-col rounded-3xl border border-line bg-surface p-3 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5">
+  <Cover title={title} index={index} />
+  <div class="flex flex-1 flex-col p-3">
+    <div class="flex items-center gap-2">
+      <h3 class="text-lg font-semibold group-hover:text-accent">{title}</h3>
+      {demo && <span class="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Live</span>}
+    </div>
+    <p class="mt-2 text-sm leading-relaxed text-ink-soft">{summary}</p>
+    <ul class="mt-4 flex flex-wrap gap-1.5">
+      {tags.map((t) => <li class="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-soft">{t}</li>)}
+    </ul>
+    <span class="mt-5 text-sm font-medium text-accent">See how it works →</span>
+  </div>
+</a>

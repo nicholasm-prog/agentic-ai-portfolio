@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Mermaid from '../../components/Mermaid.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, index) => ({ params: { slug: project.id }, props: { project, index } }));
+}
+const { project, index } = Astro.props;
+const { title, summary, repo, demo, video, stack } = project.data;
+const tags = stack.filter((s) => !/^TODO/.test(s));
+const { Content } = await render(project);
+---
+<Base title={title} description={summary}>
+  <article class="mx-auto max-w-3xl px-4 pt-12 sm:px-6 sm:pt-16">
+    <a href="/#projects" class="text-sm text-ink-soft hover:text-ink">← All projects</a>
+    <h1 class="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-ink-soft">{summary}</p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      {demo && <a href={demo} class="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90">Live demo ↗</a>}
+      {repo && <a href={repo} class="rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-medium hover:border-ink-soft">View the code</a>}
+    </div>
+    <ul class="mt-6 flex flex-wrap gap-1.5">
+      {tags.map((t) => <li class="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-soft">{t}</li>)}
+    </ul>
+
+    <div class="mt-10">
+      {video
+        ? <video src={video} controls muted playsinline class="w-full rounded-2xl border border-line"></video>
+        : <Cover title={title} index={index} large />}
+    </div>
+
+    <div class="prose prose-neutral mt-12 max-w-none dark:prose-invert prose-headings:tracking-tight prose-a:text-accent prose-code:before:content-none prose-code:after:content-none">
+      <Content components={{ Mermaid }} />
+    </div>
+
+    {(demo || repo) && (
+      <div class="mt-16 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-surface p-6">
+        <p class="font-medium">Want to see it for yourself?</p>
+        <div class="flex flex-wrap gap-3">
+          {demo && <a href={demo} class="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90">Try the live site ↗</a>}
+          {repo && <a href={repo} class="rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:border-ink-soft">View the code</a>}
+        </div>
+      </div>
+    )}
+  </article>
+</Base>

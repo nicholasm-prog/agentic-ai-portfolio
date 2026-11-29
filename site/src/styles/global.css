@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --paper: #f7f7fb;
+  --surface: #ffffff;
+  --line: #e4e4ee;
+  --ink: #12121c;
+  --ink-soft: #5c5f73;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c0d14;
+    --surface: #14151f;
+    --line: #262838;
+    --ink: #ececf4;
+    --ink-soft: #9a9db3;
+    --accent: #8b87ff;
+    --accent-soft: #1d1e35;
+    color-scheme: dark;
+  }
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); }

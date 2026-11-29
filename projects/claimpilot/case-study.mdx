@@ -1,14 +1,30 @@
 ---
 title: "ClaimPilot"
 summary: "An AI agent that works a travel-insurance claims queue like a claims handler: it approves, declines or refers each claim and cites the policy or handbook section behind every decision."
-repo: "https://github.com/nicholasm-prog/claimpilot"
-cover: "/media/claimpilot/cover.png"
-stack: ["AI agent", "TODO"]
+# repo: "https://github.com/nicholasm-prog/claimpilot"   # uncomment once the repo exists
+# demo: "https://..."                                    # add the public ClaimPilot domain here
+stack: ["AI agent", "Human-in-the-loop", "TODO"]
+flow: |
+  flowchart TD
+    Q[Claims queue] --> R[Agent reads the claim<br/>and its documents]
+    R --> P[Checks the policy terms]
+    R --> H[Checks the claims handbook]
+    P --> D{Decision}
+    H --> D
+    D -->|Approve| A[Approve + cite section]
+    D -->|Decline| X[Decline + cite section]
+    D -->|Refer| F[Refer to a handler + reason]
+    A --> L{Large payment?}
+    L -->|Yes| S[Handler sign-off]
+    L -->|No| PAY[Settle claim]
+    S --> PAY
+    X --> LOG[Audit trail]
+    F --> LOG
+    PAY --> LOG
 order: 1
 featured: true
 ---
 
-<video src="/media/claimpilot/walkthrough.mp4" controls muted playsinline poster="/media/claimpilot/cover.png"></video>
 
 ## The problem
 Travel-insurance claims arrive in high volume, and most are routine. Handlers spend much of their day looking up the same policy clauses and handbook rules, which slows claims down for customers and makes decisions harder to keep consistent.
@@ -17,7 +33,7 @@ Travel-insurance claims arrive in high volume, and most are routine. Handlers sp
 ClaimPilot is the claims platform for ClaimPilot Travel Insurance. Its AI agent, the **ClaimPilot Agent**, works the claims queue the way a claims handler does. It reads each claim, checks it against the policy terms and the claims handbook, and **approves, declines or refers** it, naming the section the decision rests on. Handlers watch every step and sign off on the large payments.
 
 ## How it works
-![How ClaimPilot works](/media/claimpilot/flow.svg)
+<Mermaid code={frontmatter.flow} />
 
 1. **Pick up a claim** from the queue.
 2. **Read it:** claim type, dates, amounts and supporting documents.
@@ -38,5 +54,3 @@ ClaimPilot is the claims platform for ClaimPilot Travel Insurance. Its AI agent,
 
 ## What I'd do next
 - TODO
-
-[View the code on GitHub →](https://github.com/nicholasm-prog/claimpilot)

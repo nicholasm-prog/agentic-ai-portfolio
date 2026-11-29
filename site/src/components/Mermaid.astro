@@ -1,0 +1,16 @@
+---
+// Draws a Mermaid flowchart in the browser, matching light or dark mode.
+interface Props { code?: string }
+const { code } = Astro.props;
+---
+{code && (
+  <figure class="not-prose my-8 overflow-x-auto rounded-2xl border border-line bg-surface p-4 sm:p-6">
+    <pre class="mermaid m-0 flex justify-center bg-transparent text-sm text-ink-soft">{code}</pre>
+  </figure>
+)}
+<script>
+  import mermaid from 'mermaid';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', fontFamily: 'Inter Variable, sans-serif' });
+  mermaid.run({ querySelector: 'pre.mermaid' });
+</script>

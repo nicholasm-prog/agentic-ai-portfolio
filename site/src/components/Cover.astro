@@ -1,0 +1,15 @@
+---
+// A simple branded cover used until a screenshot or video is added.
+interface Props { title: string; index: number; large?: boolean }
+const { title, index, large = false } = Astro.props;
+const gradients = [
+  'from-indigo-500 via-violet-500 to-fuchsia-500',
+  'from-amber-400 via-orange-500 to-rose-500',
+  'from-emerald-400 via-teal-500 to-sky-500',
+];
+const g = gradients[index % gradients.length];
+---
+<div class:list={['relative overflow-hidden rounded-2xl bg-gradient-to-br', g, large ? 'aspect-[21/9]' : 'aspect-[16/9]']}>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]"></div>
+  <span class:list={['absolute bottom-4 left-5 font-semibold tracking-tight text-white drop-shadow', large ? 'text-4xl sm:text-5xl' : 'text-2xl']}>{title}</span>
+</div>

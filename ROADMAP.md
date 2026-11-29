@@ -21,12 +21,12 @@ For **each** project (ClaimPilot, Trellis Autopilot):
 - [ ] Pin the repo on your profile
 
 ## Phase 3 — Portfolio website (≈1 day)
-- [ ] Scaffold Astro + Tailwind in `site/` → `docs/04-website-setup.md`
-- [ ] Home page: intro + project cards
-- [ ] One page per project from `templates/CASE_STUDY.mdx`
+- [x] Scaffold Astro + Tailwind in `site/` → `docs/04-website-setup.md`
+- [x] Home page: intro + project cards
+- [x] One page per project from `templates/CASE_STUDY.mdx`
 - [ ] Embed demo videos/GIFs and diagrams
 - [ ] About + contact page
-- [ ] Check it on a phone
+- [x] Check it on a phone
 
 ## Phase 4 — Go live (≈1 hour)
 - [ ] Push `site/` to its own repo (`portfolio`)

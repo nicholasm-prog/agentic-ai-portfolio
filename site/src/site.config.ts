@@ -1,0 +1,26 @@
+// Your details. Edit these and the whole site updates.
+export const SITE = {
+  name: 'Nicholas M.', // TODO: your name as you want it shown
+  role: 'I build AI agents that do real work, with people kept in control.',
+  intro:
+    'I design and ship agentic AI products: agents that read, check and decide, and automations that turn a few details from a customer into finished work. Each one is built so a person can see what the AI did and why, and has the final say.',
+  github: 'https://github.com/nicholasm-prog',
+  linkedin: '', // e.g. 'https://www.linkedin.com/in/...'
+  email: '', // e.g. 'hello@yourdomain.com' (leave empty to hide)
+};
+
+// Principles shared by the projects, shown on the home page.
+export const PRINCIPLES = [
+  {
+    title: 'Show the reasoning',
+    body: 'ClaimPilot names the policy or handbook section behind every decision, so a handler can check it in seconds.',
+  },
+  {
+    title: 'People approve',
+    body: 'Handlers sign off on large claim payments. Trellis customers approve every post before it goes out.',
+  },
+  {
+    title: 'Never invent facts',
+    body: "If ClaimPilot can't cite a rule, it refers the claim. If Trellis doesn't know a detail, it leaves a placeholder.",
+  },
+];

@@ -28,7 +28,7 @@ portfolio/
 ├── projects/
 │   ├── claimpilot/            ← drafts for the ClaimPilot project
 │   └── trellis-autopilot/     ← drafts for the Trellis Autopilot Postings project
-└── site/                      ← the portfolio website code goes here
+└── site/                      ← the portfolio website (Astro + Tailwind), see site/README.md
 ```
 
 ## How to use this
