@@ -22,6 +22,7 @@ Open http://localhost:4321.
 | Colours and fonts | `src/styles/global.css` |
 
 ## Adding to a project page
+- **Cover image:** put it in `public/media/<project>/` and add `cover: "/media/<project>/cover.svg"` (or .png/.jpg) at the top. Without one, the card shows a coloured gradient.
 - **Diagram:** edit `flow:` at the top of the project's `case-study.mdx` (Mermaid syntax).
 - **Video:** put the file in `public/media/<project>/` and add `video: "/media/<project>/walkthrough.mp4"` at the top.
 - **Live link / code link:** set `demo:` and `repo:` at the top.

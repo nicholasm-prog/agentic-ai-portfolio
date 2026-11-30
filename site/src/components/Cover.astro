@@ -1,7 +1,7 @@
 ---
-// A simple branded cover used until a screenshot or video is added.
-interface Props { title: string; index: number; large?: boolean }
-const { title, index, large = false } = Astro.props;
+// The project's cover image, or a simple branded gradient until it has one.
+interface Props { title: string; index: number; large?: boolean; image?: string }
+const { title, index, large = false, image } = Astro.props;
 const gradients = [
   'from-indigo-500 via-violet-500 to-fuchsia-500',
   'from-amber-400 via-orange-500 to-rose-500',
@@ -9,7 +9,11 @@ const gradients = [
 ];
 const g = gradients[index % gradients.length];
 ---
+{image ? (
+<img src={image} alt={`${title} cover`} loading="lazy" class:list={['w-full rounded-2xl object-cover', large ? 'aspect-[21/9]' : 'aspect-[16/9]']} />
+) : (
 <div class:list={['relative overflow-hidden rounded-2xl bg-gradient-to-br', g, large ? 'aspect-[21/9]' : 'aspect-[16/9]']}>
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]"></div>
   <span class:list={['absolute bottom-4 left-5 font-semibold tracking-tight text-white drop-shadow', large ? 'text-4xl sm:text-5xl' : 'text-2xl']}>{title}</span>
 </div>
+)}

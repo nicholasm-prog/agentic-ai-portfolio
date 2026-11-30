@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   return projects.map((project, index) => ({ params: { slug: project.id }, props: { project, index } }));
 }
 const { project, index } = Astro.props;
-const { title, summary, repo, demo, video, stack } = project.data;
+const { title, summary, repo, demo, video, stack, cover } = project.data;
 const tags = stack.filter((s) => !/^TODO/.test(s));
 const { Content } = await render(project);
 ---
@@ -30,7 +30,7 @@ const { Content } = await render(project);
     <div class="mt-10">
       {video
         ? <video src={video} controls muted playsinline class="w-full rounded-2xl border border-line"></video>
-        : <Cover title={title} index={index} large />}
+        : <Cover title={title} index={index} image={cover} large />}
     </div>
 
     <div class="prose prose-neutral mt-12 max-w-none dark:prose-invert prose-headings:tracking-tight prose-a:text-accent prose-code:before:content-none prose-code:after:content-none">
