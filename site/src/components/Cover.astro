@@ -10,7 +10,7 @@ const gradients = [
 const g = gradients[index % gradients.length];
 ---
 {image ? (
-<img src={image} alt={`${title} cover`} loading="lazy" class:list={['w-full rounded-2xl object-cover', large ? 'aspect-[21/9]' : 'aspect-[16/9]']} />
+<img src={image} alt={`${title} cover`} loading="lazy" class:list={['w-full rounded-2xl object-cover', large ? 'aspect-[21/9] object-top' : 'aspect-[16/9]']} />
 ) : (
 <div class:list={['relative overflow-hidden rounded-2xl bg-gradient-to-br', g, large ? 'aspect-[21/9]' : 'aspect-[16/9]']}>
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]"></div>
