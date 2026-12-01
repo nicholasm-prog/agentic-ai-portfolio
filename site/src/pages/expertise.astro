@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+
+const summary =
+  'AI product builder who designs and ships agentic AI products end to end, from agent architecture and evaluation to full-stack apps, testing and deployment. I build agents that do real work under human control: decisions are grounded in source documents, business rules are enforced in code rather than prompts, and every action is visible and auditable.';
+
+const skills = [
+  {
+    area: 'Agentic AI',
+    items: ['Multi-agent orchestration', 'Tool calling', 'Human-in-the-loop approval', 'Backend-enforced guardrails', 'Citation-grounded decisions', 'Self-correcting agents', 'Retry and runaway limits'],
+  },
+  {
+    area: 'LLM evaluation',
+    items: ['Reference-decision test sets', 'Precision and recall', "Cohen's kappa", 'Cost-weighted error scoring', 'A/B experiments on agent design'],
+  },
+  {
+    area: 'AI platforms',
+    items: ['LangChain', 'OpenRouter', 'Vercel AI SDK', 'Vercel AI Gateway', 'Claude, GPT, Gemini'],
+  },
+  {
+    area: 'Backend',
+    items: ['Python', 'FastAPI', 'TypeScript', 'Next.js API routes', 'SQLite', 'Postgres (Neon)', 'REST API design'],
+  },
+  {
+    area: 'Frontend',
+    items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Responsive design', 'Light and dark themes'],
+  },
+  {
+    area: 'Security and integrations',
+    items: ['OAuth 2.0 with PKCE', 'AES-256-GCM token encryption', 'Google and Microsoft 365', 'Stripe billing'],
+  },
+  {
+    area: 'Quality',
+    items: ['pytest', 'Vitest', 'Playwright end-to-end', 'Stub-model testing', 'ruff, pyright, ESLint', 'Strict TypeScript', 'Pre-commit checks'],
+  },
+  {
+    area: 'DevOps',
+    items: ['Docker', 'Fly.io', 'Vercel', 'GitHub Actions CD', 'Scheduled jobs'],
+  },
+];
+
+const projects = [
+  {
+    name: 'ClaimPilot',
+    tagline: 'AI claims platform for a travel insurer',
+    stack: 'Python, FastAPI, LangChain, React, TypeScript',
+    page: '/projects/claimpilot/',
+    live: 'https://claimpilot.fly.dev',
+    points: [
+      'Two-agent system: a queue agent plans and tracks a to-do list, then hands each claim to a fresh claim agent that approves, declines or refers it.',
+      'Every decision must cite a policy or handbook section the agent actually read, checked by the backend; refusals go back to the agent, which corrects itself in the same run.',
+      'Payment rules enforced in code: exact amounts, no double payment, and handler sign-off above $1,000.',
+      'Pilot run: all 12 claims worked, 8 straight through, with zero rule violations. It surfaced two agent failure modes, both fixed and covered by tests.',
+      "Evaluation framework scoring the agent against handlers' reference decisions, with cost-weighted errors, precision, recall and kappa, and experiments comparing agent designs.",
+      '262 backend tests at 99% coverage, plus frontend and Playwright end-to-end tests. Deployed on Fly.io with Docker and GitHub Actions.',
+    ],
+  },
+  {
+    name: 'Trellis',
+    tagline: 'AI social media platform for small businesses',
+    stack: 'Next.js, TypeScript, Vercel AI Gateway, Neon, Stripe',
+    page: '/projects/trellis-autopilot/',
+    live: 'https://portal.powermedia.ai',
+    points: [
+      "Onboarding reads a business's website and drafts its profile. Trellis then writes on-brand posts for Facebook, Instagram, LinkedIn, Google Business Profile and TikTok, and nothing is published without the owner's approval.",
+      'Six ready-made AI agents, including a social post planner, review responder, lead follow-up drafter and weekly brief, running on a daily schedule into a review queue.',
+      "Content generation never invents facts: anything the business hasn't stated, such as a discount, becomes a placeholder.",
+      'Paid AI Visibility add-on: a website audit for search engines and AI assistants, and a tracker measuring how often AI assistants recommend the business.',
+      'OAuth 2.0 with PKCE account linking between apps, encrypted token storage, and Stripe subscription billing.',
+    ],
+  },
+];
+---
+<Base title="Expertise" description={summary}>
+  <section class="mx-auto max-w-5xl px-4 pb-4 pt-16 sm:px-6 sm:pt-20">
+    <p class="text-sm font-medium uppercase tracking-widest text-accent">Expertise</p>
+    <h1 class="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Agentic AI, built to be trusted</h1>
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">{summary}</p>
+  </section>
+
+  <section class="mx-auto mt-14 max-w-5xl px-4 sm:px-6">
+    <h2 class="text-2xl font-semibold tracking-tight">Core skills</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {skills.map((s) => (
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <h3 class="font-semibold">{s.area}</h3>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {s.items.map((i) => <li class="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-soft">{i}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
+    <h2 class="text-2xl font-semibold tracking-tight">Selected projects</h2>
+    <div class="mt-6 grid gap-6">
+      {projects.map((p) => (
+        <article class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h3 class="text-xl font-semibold">{p.name} <span class="font-normal text-ink-soft">· {p.tagline}</span></h3>
+          </div>
+          <p class="mt-1 text-sm text-ink-soft">{p.stack}</p>
+          <ul class="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
+            {p.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={p.page} class="rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-ink-soft">See how it works</a>
+            <a href={p.live} class="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90">Live site ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
