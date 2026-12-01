@@ -1,8 +1,8 @@
-# Hi, I'm <Your Name> 👋
+# Hi, I'm Nicholas Maxymiv 👋
 
 I build **AI assistants and automation tools** that save people time.
 
-- 🌐 Portfolio: https://yourname.dev
+- 🌐 Portfolio: https://agentic-ai-portfolio-three.vercel.app
 - 💼 LinkedIn: https://linkedin.com/in/...
 - 📫 Contact: via the portfolio site
 

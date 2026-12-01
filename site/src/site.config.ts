@@ -1,6 +1,6 @@
 // Your details. Edit these and the whole site updates.
 export const SITE = {
-  name: 'Nicholas M.', // TODO: your name as you want it shown
+  name: 'Nicholas Maxymiv',
   role: 'I build AI agents that do real work, with people kept in control.',
   intro:
     'I design and ship agentic AI products: agents that read, check and decide, and automations that turn a few details from a customer into finished work. Each one is built so a person can see what the AI did and why, and has the final say.',

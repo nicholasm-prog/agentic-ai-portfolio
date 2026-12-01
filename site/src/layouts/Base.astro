@@ -21,12 +21,12 @@ const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · AI agent
   <body class="min-h-screen font-sans antialiased">
     <header class="sticky top-0 z-10 border-b border-line bg-paper/80 backdrop-blur">
       <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-        <a href="/" class="font-semibold tracking-tight">{SITE.name}</a>
+        <a href="/" class="whitespace-nowrap font-semibold tracking-tight">{SITE.name}</a>
         <div class="flex items-center gap-4 text-sm text-ink-soft sm:gap-5">
           <a href="/#projects" class="hover:text-ink">Projects</a>
           <a href="/expertise/" class="hover:text-ink">Expertise</a>
           <a href="/#approach" class="hidden hover:text-ink sm:inline">Approach</a>
-          <a href={SITE.github} class="hover:text-ink">GitHub</a>
+          <a href={SITE.github} class="hidden hover:text-ink sm:inline">GitHub</a>
         </div>
       </nav>
     </header>

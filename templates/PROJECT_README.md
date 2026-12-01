@@ -75,4 +75,4 @@ docs/         images, GIFs, architecture notes
 MIT. See [LICENSE](LICENSE).
 
 ## Author
-**Your Name** · [Portfolio](https://yourname.dev) · [LinkedIn](https://linkedin.com/in/...)
+**Nicholas Maxymiv** · [Portfolio](https://agentic-ai-portfolio-three.vercel.app) · [LinkedIn](https://linkedin.com/in/...)
