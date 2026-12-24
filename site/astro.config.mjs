@@ -8,6 +8,6 @@ import remarkHideTodo from './src/lib/remark-hide-todo.mjs';
 export default defineConfig({
   site: 'https://agentic-ai-portfolio-three.vercel.app', // change if you add your own domain
   markdown: { processor: unified({ remarkPlugins: [remarkHideTodo] }) },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/waitlist/') })],
   vite: { plugins: [tailwindcss()] },
 });

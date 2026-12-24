@@ -1,0 +1,73 @@
+---
+import { SITE } from '../site.config';
+import { DEFAULT_PRICE, type Waitlist } from '../data/waitlists';
+interface Props { waitlist: Waitlist }
+const { waitlist } = Astro.props;
+const open = Boolean(SITE.waitlistForm);
+const field = 'mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-base focus:border-accent focus:outline-2 focus:outline-accent';
+---
+<form id="waitlist-form" action={SITE.waitlistForm || undefined} method="POST" class="grid gap-5">
+  <input type="hidden" name="_subject" value={`Waiting list: ${waitlist.product}`} />
+  <input type="hidden" name="product" value={waitlist.product} />
+  <input type="hidden" name="price_shown" value={waitlist.prices[DEFAULT_PRICE]} data-price-field />
+  <input type="hidden" name="price_code" value="none" data-code-field />
+  <div class="hidden" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="text-sm font-medium">Your name
+    <input type="text" name="name" required maxlength="100" autocomplete="name" class={field} />
+  </label>
+  <label class="text-sm font-medium">Work email
+    <input type="email" name="email" required maxlength="200" autocomplete="email" class={field} />
+  </label>
+  <label class="text-sm font-medium">{waitlist.companyLabel}
+    <input type="text" name="company" required maxlength="150" autocomplete="organization" class={field} />
+  </label>
+  <button type="submit" disabled={!open} class="rounded-full bg-accent px-5 py-3 text-sm font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+    {open ? 'Join the waiting list' : "Signup isn't open yet"}
+  </button>
+  <p id="waitlist-error" role="alert" hidden class="text-sm font-medium"></p>
+  <p class="text-sm leading-relaxed text-ink-soft">
+    Your details are stored by Formspree, the form service, and used only to contact you about this product. Please don't send client documents.
+  </p>
+</form>
+<div id="waitlist-thanks" role="status" tabindex="-1" class="focus:outline-none"></div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#waitlist-form')!;
+  const error = document.querySelector<HTMLElement>('#waitlist-error')!;
+  const thanks = document.querySelector<HTMLElement>('#waitlist-thanks')!;
+  const button = form.querySelector('button')!;
+  const label = button.textContent;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+      form.hidden = true;
+      form.classList.remove('grid');
+      const title = document.createElement('p');
+      title.className = 'text-xl font-semibold';
+      title.textContent = "You're on the list";
+      const body = document.createElement('p');
+      body.className = 'mt-2 leading-relaxed text-ink-soft';
+      body.textContent = "Thank you. I'll email you when there is something to show. You haven't been charged, and you don't owe anything.";
+      thanks.replaceChildren(title, body);
+      thanks.focus();
+    } catch {
+      error.textContent = "That didn't go through, so you're not on the list yet. Please try again.";
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+</script>
