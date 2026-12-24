@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import WaitlistForm from '../../components/WaitlistForm.astro';
+import { DEFAULT_PRICE, WAITLISTS } from '../../data/waitlists';
+
+export function getStaticPaths() {
+  return WAITLISTS.map((waitlist) => ({ params: { slug: waitlist.slug }, props: { waitlist } }));
+}
+const { waitlist } = Astro.props;
+const { product, audience, headline, intro, problem, steps, example, sellingPoints, prices } = waitlist;
+const defaultPrice = prices[DEFAULT_PRICE];
+---
+<Base title={product} description={intro} noindex>
+  <section class="mx-auto max-w-5xl px-4 pt-16 sm:px-6 sm:pt-24">
+    <p class="text-sm font-medium uppercase tracking-widest text-accent">{audience}</p>
+    <h1 class="mt-4 max-w-3xl text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{headline}</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{intro}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <a href="#join" class="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90">Join the waiting list</a>
+      <p class="text-sm text-ink-soft">Not finished yet. Joining is free.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-20 max-w-5xl px-4 sm:px-6">
+    <h2 class="text-2xl font-semibold tracking-tight">{problem.title}</h2>
+    <div class="mt-4 max-w-2xl space-y-4 leading-relaxed text-ink-soft">
+      {problem.body.map((text) => <p>{text}</p>)}
+    </div>
+  </section>
+
+  <section class="mx-auto mt-20 grid max-w-5xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:items-center">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight">What the app will do</h2>
+      <ol class="mt-6 space-y-6">
+        {steps.map((step) => (
+          <li>
+            <h3 class="font-semibold">{step.title}</h3>
+            <p class="mt-1 leading-relaxed text-ink-soft">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <figure class="rounded-3xl border border-line bg-surface p-5 sm:p-6">
+      <p class="font-semibold">{example.title}</p>
+      <ul class="mt-4 divide-y divide-line border-y border-line">
+        {example.rows.map((row) => (
+          <li class="flex items-center justify-between gap-4 py-4">
+            <div>
+              <p class="text-sm font-medium">{row.label}</p>
+              <p class="mt-0.5 text-sm text-ink-soft">{row.detail}</p>
+            </div>
+            <span class:list={['shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium', row.done ? 'border border-line text-ink-soft' : 'bg-accent-soft text-accent']}>{row.status}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption class="mt-4 text-sm text-ink-soft">A sketch of the planned app, using made-up data.</figcaption>
+    </figure>
+  </section>
+
+  <section class="mx-auto mt-20 max-w-5xl px-4 sm:px-6">
+    <h2 class="text-2xl font-semibold tracking-tight">Why use it</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      {sellingPoints.map((point) => (
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <h3 class="font-semibold">{point.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-soft">{point.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="join" class="mx-auto mt-20 max-w-5xl scroll-mt-20 px-4 sm:px-6">
+    <div class="grid gap-10 rounded-3xl border border-line bg-surface p-6 sm:p-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight">Join the waiting list</h2>
+        <p class="mt-6"><span class="text-5xl font-semibold tracking-tight" data-price>${defaultPrice}</span> <span class="text-ink-soft">a month</span></p>
+        <p class="mt-2 text-sm text-ink-soft">The planned price for your whole business, in US dollars.</p>
+        <h3 class="mt-8 font-semibold">This product isn't finished</h3>
+        <p class="mt-2 leading-relaxed text-ink-soft">
+          You can't use it yet, and there is no launch date. I'm asking who wants it, at this price, before I finish it. Joining costs nothing, takes no payment details and doesn't commit you to buying.
+        </p>
+      </div>
+      <div><WaitlistForm waitlist={waitlist} /></div>
+    </div>
+  </section>
+
+  {/* Inline, so the price is set while the page loads rather than after. */}
+  <script is:inline define:vars={{ prices }}>
+    const code = (new URLSearchParams(location.search).get('p') || '').toLowerCase();
+    if (Object.hasOwn(prices, code)) {
+      document.querySelector('[data-price]').textContent = '$' + prices[code];
+      document.querySelector('[data-price-field]').value = prices[code];
+      document.querySelector('[data-code-field]').value = code;
+    }
+  </script>
+</Base>

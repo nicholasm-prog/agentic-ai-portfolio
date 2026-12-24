@@ -7,6 +7,8 @@ export const SITE = {
   github: 'https://github.com/nicholasm-prog',
   linkedin: '', // e.g. 'https://www.linkedin.com/in/...'
   email: '', // e.g. 'hello@yourdomain.com' (leave empty to hide)
+  // Where waiting-list signups go, e.g. 'https://formspree.io/f/abcdwxyz'. While empty, the signup button is switched off.
+  waitlistForm: '',
 };
 
 // Principles shared by the projects, shown on the home page.
